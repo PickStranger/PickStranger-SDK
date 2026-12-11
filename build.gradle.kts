@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "io.github.pickstranger"
-version = "0.0.1-SNAPSHOT"
+version = "0.0.1"
 description = "pickstranger"
 
 java {
