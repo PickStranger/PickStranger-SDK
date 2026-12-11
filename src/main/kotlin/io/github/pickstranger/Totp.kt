@@ -1,4 +1,4 @@
-package com.example.pickstranger
+package io.github.pickstranger
 
 import java.nio.ByteBuffer
 import java.security.MessageDigest

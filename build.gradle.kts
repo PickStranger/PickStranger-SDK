@@ -1,14 +1,9 @@
 plugins {
     kotlin("jvm") version "2.2.21"
-    kotlin("plugin.spring") version "2.2.21"
-    id("org.springframework.boot") version "4.0.5"
-    id("io.spring.dependency-management") version "1.1.7"
     id("maven-publish")
 }
 
-
-
-group = "com.example"
+group = "io.github.pickstranger"
 version = "0.0.1-SNAPSHOT"
 description = "pickstranger"
 
@@ -23,15 +18,12 @@ repositories {
 }
 
 dependencies {
-    implementation("org.springframework.boot:spring-boot-starter")
-    implementation("org.jetbrains.kotlin:kotlin-reflect")
-    implementation("tools.jackson.core:jackson-databind")
-    testImplementation("org.springframework.boot:spring-boot-starter-test")
+    implementation("org.slf4j:slf4j-api:2.0.17")
+    implementation("tools.jackson.core:jackson-databind:3.1.0")
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-    compileOnly("org.springframework.boot:spring-boot-starter-web")
-    compileOnly("org.projectlombok:lombok:1.18.44")
-    annotationProcessor("org.projectlombok:lombok:1.18.44")
+    testImplementation("org.junit.jupiter:junit-jupiter:6.0.3")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.0.3")
+    testRuntimeOnly("ch.qos.logback:logback-classic:1.5.32")
 }
 
 kotlin {
@@ -40,6 +32,21 @@ kotlin {
     }
 }
 
+publishing {
+    publications {
+        create<MavenPublication>("maven") {
+            from(components["java"])
+        }
+    }
+    repositories {
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/PickStranger/PickStranger-SDK")
+            // GitHubPackagesUsername, GitHubPackagesPassword Gradle 속성에서 읽는다.
+            credentials(PasswordCredentials::class)
+        }
+    }
+}
 
 tasks.withType<Test> {
     useJUnitPlatform()

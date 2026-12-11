@@ -1,4 +1,4 @@
-package com.example.pickstranger
+package io.github.pickstranger
 
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
