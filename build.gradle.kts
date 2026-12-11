@@ -1,11 +1,8 @@
-import com.google.protobuf.gradle.*
-
 plugins {
     kotlin("jvm") version "2.2.21"
     kotlin("plugin.spring") version "2.2.21"
     id("org.springframework.boot") version "4.0.5"
     id("io.spring.dependency-management") version "1.1.7"
-    id("com.google.protobuf") version "0.9.6"
     id("maven-publish")
 }
 
@@ -28,48 +25,15 @@ repositories {
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter")
     implementation("org.jetbrains.kotlin:kotlin-reflect")
+    implementation("tools.jackson.core:jackson-databind")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-    implementation("io.grpc:grpc-netty-shaded:1.80.0")
-    implementation("io.grpc:grpc-protobuf:1.80.0")
-    implementation("io.grpc:grpc-stub:1.80.0")
-    implementation("io.grpc:grpc-kotlin-stub:1.5.0")
-    compileOnly("jakarta.annotation:jakarta.annotation-api:2.1.1")
-    implementation("org.springframework.boot:spring-boot-starter-data-redis")
     compileOnly("org.springframework.boot:spring-boot-starter-web")
     compileOnly("org.projectlombok:lombok:1.18.44")
     annotationProcessor("org.projectlombok:lombok:1.18.44")
-    // Source: https://mvnrepository.com/artifact/org.jetbrains.kotlinx/kotlinx-coroutines-core
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
 }
 
-protobuf {
-    protoc {
-        // 프로토콜 버퍼 컴파일러 버전 (Spring Boot 4 / Java 21 대응)
-        artifact = "com.google.protobuf:protoc:4.29.0"
-    }
-    plugins {
-        id("grpc") {
-            artifact = "io.grpc:protoc-gen-grpc-java:1.80.0"
-        }
-        id("grpckt") {
-            // 코틀린용 코루틴 기반 스텁 생성기
-            artifact = "io.grpc:protoc-gen-grpc-kotlin:1.5.0:jdk8@jar"
-        }
-    }
-    generateProtoTasks {
-        all().forEach {
-            it.plugins {
-                id("grpc")
-                id("grpckt")
-            }
-            it.builtins {
-                id("kotlin") // 기본 메시지 객체도 코틀린으로 생성
-            }
-        }
-    }
-}
 kotlin {
     compilerOptions {
         freeCompilerArgs.addAll("-Xjsr305=strict", "-Xannotation-default-target=param-property")
