@@ -1,4 +1,4 @@
-package com.example.pickstranger
+package io.github.pickstranger
 
 import org.slf4j.LoggerFactory
 import tools.jackson.databind.json.JsonMapper

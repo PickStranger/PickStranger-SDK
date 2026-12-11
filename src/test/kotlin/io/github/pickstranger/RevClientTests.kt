@@ -1,4 +1,4 @@
-package com.example.pickstranger
+package io.github.pickstranger
 
 import com.sun.net.httpserver.HttpServer
 import org.junit.jupiter.api.AfterEach
